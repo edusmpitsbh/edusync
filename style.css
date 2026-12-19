@@ -1,22 +1,22 @@
 :root {
   /* Warna Utama (Navbar & Tombol) */
-  --primary: #2D4354; /* Biru Slate dari palet gambar */
-  --primary-dark: #20212B; /* Charcoal/Hitam untuk efek klik/sorot */
+  --primary: #2D4354;
+  --primary-dark: #20212B;
   
   /* Warna Aksen (Tab Aktif, Ikon & Garis Tepi) */
-  --secondary: #9E6752; /* Cokelat Terakota */
+  --secondary: #9E6752;
   
   /* Warna Latar & Kotak */
-  --bg: #FED7A5; /* Krem Persik (Sangat lembut untuk latar belakang web) */
-  --card: #ffffff; /* Putih bersih untuk kotak login agar kontras */
+  --bg: #FED7A5;
+  --card: #ffffff;
   
-  /* Warna Teks & Garis (Elemen Tipografi) */
-  --text: #534145; /* Cokelat Tua Ungu untuk teks utama agar elegan */
-  --muted: #73766A; /* Abu-abu Kehijauan untuk teks sekunder */
+  /* Warna Teks & Garis */
+  --text: #534145;
+  --muted: #73766A;
   --border: #cbd5e1;
   
-  /* Warna Status (Tetap menggunakan standar UI) */
-  --danger: #ef4444; 
+  /* Warna Status */
+  --danger: #dc2626;
   --success: #10b981;
 }
 
@@ -81,7 +81,7 @@ body {
   padding-bottom: 0.5rem;
 }
 
-/* Tabs */
+/* Tabs Utama */
 .tabs {
   display: flex;
   gap: 0.5rem;
@@ -105,9 +105,178 @@ body {
 
 .tab-btn.active {
   background: var(--secondary);
-  color: var(--primary-dark);
+  color: #ffffff;
   border-color: var(--secondary);
   font-weight: 700;
+}
+
+/* Sub-Tabs Riwayat Guru */
+.sub-tabs {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  margin-bottom: 1rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.sub-tab-btn {
+  padding: 0.5rem 0.9rem;
+  border: 1px solid var(--border);
+  background: #f8fafc;
+  color: var(--text);
+  font-size: 0.875rem;
+  font-weight: 600;
+  border-radius: 20px;
+  cursor: pointer;
+  transition: all 0.2s;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.sub-tab-btn.active {
+  background: var(--primary);
+  color: #ffffff;
+  border-color: var(--primary);
+}
+
+.count-pill {
+  background: rgba(0, 0, 0, 0.1);
+  padding: 1px 7px;
+  border-radius: 999px;
+  font-size: 0.75rem;
+}
+
+.sub-tab-btn.active .count-pill {
+  background: rgba(255, 255, 255, 0.25);
+  color: #ffffff;
+}
+
+/* Filter Bar (Guru & Ortu) */
+.filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  padding: 12px;
+  border-radius: 8px;
+  margin-bottom: 1rem;
+}
+
+.filter-bar select,
+.filter-bar input {
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  font-size: 0.88rem;
+  background: #ffffff;
+  color: var(--text);
+}
+
+.filter-bar select {
+  min-width: 170px;
+}
+
+.filter-bar input {
+  flex: 1;
+  min-width: 180px;
+}
+
+.btn-refresh-sm {
+  padding: 0.5rem 0.9rem;
+  background: #ffffff;
+  border: 1px solid var(--primary);
+  color: var(--primary);
+  border-radius: 6px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.btn-refresh-sm:hover {
+  background: var(--primary);
+  color: #ffffff;
+}
+
+.btn-delete-sm {
+  padding: 0.35rem 0.7rem;
+  background: #fee2e2;
+  color: #b91c1c;
+  border: 1px solid #fecaca;
+  border-radius: 6px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+  white-space: nowrap;
+}
+
+.btn-delete-sm:hover {
+  background: #dc2626;
+  color: #ffffff;
+  border-color: #dc2626;
+}
+
+.btn-delete-sm:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Group Header Row di dalam Tabel */
+.group-header-row td {
+  background: #fff5e6 !important;
+  color: var(--primary-dark);
+  font-weight: 700;
+  font-size: 0.88rem;
+  border-top: 2px solid var(--secondary);
+  border-bottom: 1px solid #f0d4b0;
+  padding: 0.6rem 0.75rem;
+}
+
+/* Kartu Ringkasan Dasbor Ortu */
+.summary-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  margin-bottom: 1.25rem;
+}
+
+.summary-card {
+  background: #ffffff;
+  border-radius: 10px;
+  padding: 14px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+  border-top: 3px solid var(--primary);
+  text-align: center;
+}
+
+.summary-card.accent-tahfizh { border-top-color: #16a34a; }
+.summary-card.accent-absen { border-top-color: #d97706; }
+.summary-card.accent-adab { border-top-color: #7c3aed; }
+
+.summary-card span {
+  display: block;
+  font-size: 0.75rem;
+  color: var(--muted);
+  text-transform: uppercase;
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+.summary-card strong {
+  font-size: 1.25rem;
+  color: var(--primary-dark);
+}
+
+.summary-card small {
+  display: block;
+  font-size: 0.75rem;
+  color: var(--muted);
+  margin-top: 2px;
 }
 
 /* Forms */
@@ -135,7 +304,7 @@ body {
 .form-control:focus {
   outline: none;
   border-color: var(--primary);
-  box-shadow: 0 0 0 2px rgba(15, 118, 110, 0.15);
+  box-shadow: 0 0 0 2px rgba(45, 67, 84, 0.15);
 }
 
 .grid-2 {
@@ -177,7 +346,7 @@ body {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
   gap: 1rem;
-  background: #FFF9E6; /* Kuning sangat muda */
+  background: #FFF9E6;
   border: 1px solid var(--secondary);
   padding: 1rem;
   border-radius: 8px;
@@ -203,19 +372,25 @@ body {
 table {
   width: 100%;
   border-collapse: collapse;
-  font-size: 0.9rem;
+  font-size: 0.88rem;
 }
 
 th, td {
-  padding: 0.75rem;
+  padding: 0.7rem 0.75rem;
   text-align: left;
   border-bottom: 1px solid #e2e8f0;
+  vertical-align: middle;
 }
 
 th {
   background: #f8fafc;
   font-weight: 600;
   color: var(--muted);
+  white-space: nowrap;
+}
+
+tbody tr:hover:not(.group-header-row) {
+  background-color: #fafafa;
 }
 
 .badge {
@@ -224,11 +399,14 @@ th {
   border-radius: 999px;
   font-size: 0.75rem;
   font-weight: 600;
+  white-space: nowrap;
 }
 
 .badge-success { background: #dcfce7; color: #166534; }
 .badge-warning { background: #fef3c7; color: #92400e; }
 .badge-danger { background: #fee2e2; color: #991b1b; }
+.badge-info { background: #e0f2fe; color: #075985; }
+.badge-neutral { background: #f1f5f9; color: #334155; }
 
 .hidden {
   display: none !important;
@@ -247,28 +425,28 @@ th {
   position: fixed;
   bottom: 15px;
   right: 20px;
-  color: #ffffff; 
+  color: #ffffff;
   font-size: 12px;
   font-style: italic;
   font-weight: 500;
   z-index: 1000;
-  pointer-events: none; 
-  text-shadow: 
-    1px 1px 2px #000000, 
-    -1px -1px 2px #000000, 
-    1px -1px 2px #000000, 
+  pointer-events: none;
+  text-shadow:
+    1px 1px 2px #000000,
+    -1px -1px 2px #000000,
+    1px -1px 2px #000000,
     -1px 1px 2px #000000,
     0px 4px 8px rgba(0, 0, 0, 0.9);
 }
 
 /* =========================================
-   DESAIN HALAMAN LOGIN (Tengah Layar)
+   DESAIN HALAMAN LOGIN
 ========================================= */
 .split-layout {
   display: flex;
   min-height: 100vh;
   width: 100%;
-  background-image: url('gedung.jpg'); /* Gambar gedung sekolah penuh */
+  background-image: url('gedung.jpg');
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
@@ -283,10 +461,10 @@ th {
 
 .split-form {
   width: 100%;
-  max-width: 750px; 
+  max-width: 750px;
   padding: 40px;
-  border-radius: 16px; 
-  background: rgba(254, 215, 165, 0.65); 
+  border-radius: 16px;
+  background: rgba(254, 215, 165, 0.65);
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
   box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
@@ -303,27 +481,39 @@ th {
    PENGATURAN RESPONSIF UNTUK HP
 ========================================= */
 @media (max-width: 768px) {
-  /* 1. Latar kotak login dibuat lebih pekat agar teks jelas terbaca */
   .split-form {
     padding: 30px 20px;
-    background: rgba(254, 215, 165, 0.95); 
+    background: rgba(254, 215, 165, 0.95);
   }
-  
-  /* 2. Ukuran teks logo atas disusutkan agar tidak menabrak pinggir HP */
+
   .navbar h1 {
     font-size: 16px !important;
   }
-  
-  /* 3. Tombol tab menu (Wali Murid / Guru) dibariskan ke bawah */
+
   .tabs {
     flex-direction: column;
-    gap: 10px;
+    gap: 8px;
   }
+
   .tab-btn {
     width: 100%;
   }
 
-  /* 4. Tabel di Dasbor (Nilai, Kehadiran, dll) dibuat bisa di-swipe ke samping */
+  .summary-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .filter-bar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .filter-bar select,
+  .filter-bar input,
+  .btn-refresh-sm {
+    width: 100%;
+  }
+
   .table-responsive {
     overflow-x: auto;
     -webkit-overflow-scrolling: touch;
